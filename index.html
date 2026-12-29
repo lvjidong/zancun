@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#075a38"><meta name="description" content="河南商丘乡亲的乡村信息服务平台，听新闻、查粮价、问办事、学农技。">
+<title>咱村有话说 · 商丘乡村生活服务</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="header">
+  <div class="header-inner">
+    <a class="brand" href="#" data-home aria-label="咱村有话说，返回首页"><span class="mark" aria-hidden="true">🌾</span><span><strong>咱村有话说</strong><small>咱村的事，咱一起说</small></span></a>
+    <button class="location" id="locationBtn"><span aria-hidden="true">📍</span><span id="regionName">河南 · 商丘</span><span class="chevron">⌄</span></button>
+    <div class="access">
+      <button class="topbtn" id="readPage" title="听首页"><span aria-hidden="true">🔊</span><span>听一听</span></button>
+      <button class="topbtn" id="fontToggle" aria-pressed="false"><span class="font-icon">大</span><span>大字版</span></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="layout">
+  <div id="homeView">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="hero-tag"><span class="sun-dot"></span> 河南商丘 · 乡亲服务</div>
+        <h1>乡亲，您想<br class="desktop-br">知道点啥？</h1>
+        <p>不用认字，不用打字，<br class="desktop-br">想问什么，开口就行。</p>
+        <div class="hero-actions">
+          <button class="voice-main" id="voiceAsk"><span class="mic">🎙</span><span><b>点这里说话</b><small>查粮价、天气、办事时间</small></span></button>
+          <button class="hero-listen" id="heroListen" aria-label="听使用方法">🔊 听介绍</button>
+        </div>
+      </div>
+    </section>
+    <form id="searchForm" class="searchbar"><span class="search-icon" aria-hidden="true">⌕</span><input id="query" type="search" placeholder="您想查点啥？例如：小麦多少钱一斤" aria-label="搜索内容"><button type="submit">查一查</button></form>
+    <section class="notice" aria-label="信息提示"><span class="notice-symbol" aria-hidden="true">📣</span><div><strong>乡亲们请注意</strong><p>本地价格与办事时间正在收集，出门前请以官方消息或实际网点为准。</p></div><button class="listen small" data-speak="乡亲们请注意，本地价格和办事时间正在收集，出门前请以官方消息或实际网点为准。" aria-label="听提示">🔊</button></section>
+    <div class="section-head"><div><h2>您想办什么事？</h2><p>点一下大图标，就能查、就能听。</p></div><button data-speak="请选择您需要的服务：听新闻、查物价、查粮价、去办事、学农技、找农资、看天气、惠农政策。" class="subtle-btn">🔊 听栏目</button></div>
+    <section class="services" id="serviceGrid" aria-label="生活服务"></section>
+    <div class="dashboard">
+      <section class="panel"><div class="panel-heading"><div><div class="eyebrow">身边的消息</div><h2>咱家乡的新鲜事</h2></div><button class="subtle-btn" data-route="news">看全部</button></div><div id="newsList"></div></section>
+      <aside class="rightcol">
+        <section class="panel weather-panel"><div class="panel-heading"><div><div class="eyebrow">出门、下地先看看</div><h2>商丘天气</h2></div><span class="weather-emoji" aria-hidden="true">🌤️</span></div><div class="weather-content" id="weatherHome"></div><button class="full outline" data-route="weather">查看各县天气</button></section>
+        <section class="panel price-panel"><div class="panel-heading"><div><div class="eyebrow">卖粮前先打听</div><h2>农产品价格</h2></div><button class="subtle-btn" data-route="grain">更多</button></div><div class="price-list"><div><span>🌾 小麦</span><b>待核实</b></div><div><span>🌽 玉米</span><b>待核实</b></div><div><span>🥜 花生</span><b>待核实</b></div></div><p class="muted">元/斤 · 当地收购点实际报价为准</p></section>
+      </aside>
+    </div>
+    <section class="community-banner"><div><span class="community-icon" aria-hidden="true">💬</span><h2>有事您说话</h2><p>有困难、有建议、有故事，都可以来这里说说。</p></div><button class="community-btn" data-route="talk">🎙 我要说</button></section>
+  </div>
+  <section id="detailView" hidden aria-live="polite"></section>
+  <footer><strong>咱村有话说</strong><span>为乡亲服务，让乡亲发声</span><p>个人公益实践原型 · 非政府或中国农业大学官方平台</p><p>公开来源仅供查询；未核实数据不作实时发布。首页图片为乡村场景示意。</p></footer>
+</main>
+<nav class="bottom-nav" aria-label="常用功能"><button data-home class="active"><span>🏡</span>首页</button><button data-route="news"><span>📰</span>消息</button><button data-route="office"><span>🏛️</span>办事</button><button id="bottomVoice"><span class="bottom-mic">🎙</span>说话查</button><button data-route="talk"><span>💬</span>留言</button></nav>
+<dialog id="regionDialog"><form id="regionForm"><div class="dialog-head"><h2>选择咱的家乡</h2><button type="button" class="close" data-close="regionDialog" aria-label="关闭">×</button></div><label for="county">所在县区</label><select id="county"><option value="">商丘全市</option><option>梁园区</option><option>睢阳区</option><option>民权县</option><option>睢县</option><option>宁陵县</option><option>柘城县</option><option>虞城县</option><option>夏邑县</option><option>永城市</option></select><label for="town">乡镇（选填）</label><input id="town" placeholder="例如：某某镇" maxlength="30"><label for="village">村庄（选填）</label><input id="village" placeholder="例如：某某村" maxlength="30"><p class="muted">地区仅保存到本机。村级数据正在收集，暂以市县公开信息为主。</p><button class="full primary" type="submit">确定家乡</button></form></dialog>
+<dialog id="voiceDialog"><div class="dialog-head"><h2>乡亲小帮手</h2><button type="button" class="close" data-close="voiceDialog" aria-label="关闭">×</button></div><div class="voice-dialog-content"><button id="startSpeech" class="big-mic" aria-label="开始语音提问">🎙</button><h3 id="voiceStatus" role="status">点麦克风，说出您的问题</h3><p id="voiceHelp">可以问：今儿小麦啥价？明天银行上班不？</p><form id="voiceForm"><label for="voiceInput">也可以输入问题</label><input id="voiceInput" placeholder="我想问……"><button class="full primary" type="submit">帮我查一查</button></form><div class="suggestions"><button data-question="小麦什么价">🌾 小麦啥价</button><button data-question="银行什么时候上班">🏦 银行上班吗</button><button data-question="商丘天气">🌤️ 天气咋样</button></div><p class="muted">查询助手按关键词查栏目，不生成未经核实的实时答案。语音识别依赖浏览器，商丘方言支持尚未实测。语音识别可能由浏览器服务商处理，请勿说出个人隐私。</p></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="stopAudio" class="stop-audio" hidden>⏹ 停止朗读</button>
+</body></html>
